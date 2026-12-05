@@ -1037,3 +1037,7 @@ footer {
     max-height: 5000px;
   }
 }
+
+/* Activities page: space between Extracurriculars, Volunteer and Tutoring sections (added Dec 2026) */
+.section-gap { margin-top: 45px; }
+@media (max-width: 600px) { .section-gap { margin-top: 32px; } }
