@@ -970,3 +970,70 @@ footer {
   padding-bottom: 80px; /* adjust if you want more space */
 }
 
+
+/* ========== Research Page: fifth bubble, interest cards, skills (added Dec 2026) ========== */
+.radial-item:nth-child(5) { background-color: #E3CCFF; }
+
+.interest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 10px auto 30px;
+}
+.interest-card {
+  background: #fff;
+  border-left: 6px solid #FFB3BA;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.interest-card:nth-child(2) { border-left-color: #BAE1FF; }
+.interest-card:nth-child(3) { border-left-color: #BAFFC9; }
+.interest-card:nth-child(4) { border-left-color: #FFF3BA; }
+.interest-card:nth-child(5) { border-left-color: #E3CCFF; }
+.interest-card h3 { font-size: 1.1rem; margin-bottom: 6px; color: #222; }
+.interest-card p { margin: 0; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 20px auto 10px;
+}
+.skill-card {
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover { transform: translateY(-6px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
+.skill-card:nth-child(1) { background-color: #FFB3BA; }
+.skill-card:nth-child(2) { background-color: #BAE1FF; }
+.skill-card:nth-child(3) { background-color: #BAFFC9; }
+.skill-card:nth-child(4) { background-color: #FFF3BA; }
+.skill-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #222; }
+.skill-card p { margin: 0; color: #333; }
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; gap: 14px; }
+  .interest-card { padding: 14px 16px; }
+}
+
+/* Capstone block on desktop: poster row starts below both the text and the model photo (added Dec 2026) */
+@media (min-width: 901px) {
+  .project-2-grid { grid-template-areas: "side image" "bottom bottom"; }
+}
+
+/* Phones: the stacked static galleries (thesis, SolidWorks) need more than 1600px when open (added Dec 2026) */
+@media (max-width: 768px) {
+  #collapsible-1.active + .content .project-gallery--static,
+  #collapsible-1[aria-expanded="true"] + .content .project-gallery--static,
+  #collapsible-1 + .content.open .project-gallery--static,
+  #collapsible-3.active + .content .project-gallery--static,
+  #collapsible-3[aria-expanded="true"] + .content .project-gallery--static,
+  #collapsible-3 + .content.open .project-gallery--static {
+    max-height: 5000px;
+  }
+}
