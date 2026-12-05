@@ -1082,3 +1082,14 @@ a.radial-item { display: block; text-decoration: none; color: #333; cursor: poin
 /* ===== Contact page: email address as the Gmail label; icons centred over their labels (added Dec 2026) ===== */
 .contact-icon-block { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .email-label { user-select: text; }
+
+/* ===== Footer: on every screen it sits at the end of the page, never over the content (added Dec 2026) ===== */
+/* body is a full-height column, so margin-top:auto keeps the bar at the bottom of the screen on short pages */
+footer { position: static; margin-top: auto; }
+.container { padding-bottom: 40px; }
+
+/* ===== Contact page on phones: LinkedIn and GitHub on the top row, Gmail with the address on its own row below (added Dec 2026) ===== */
+@media (max-width: 600px) {
+  .contact-info { column-gap: 60px; row-gap: 35px; }
+  .contact-info .contact-icon-block:first-child { order: 3; flex-basis: 100%; }
+}
