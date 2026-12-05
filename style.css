@@ -1041,3 +1041,23 @@ footer {
 /* Activities page: space between Extracurriculars, Volunteer and Tutoring sections (added Dec 2026) */
 .section-gap { margin-top: 45px; }
 @media (max-width: 600px) { .section-gap { margin-top: 32px; } }
+
+/* ===== Formatting refinements (added Dec 2026) ===== */
+/* 1. Links in Education (Resume) and Work cards use the site teal instead of default blue */
+.section h3 a, .project-card h4 a { color: #00adb5; text-decoration: none; }
+.section h3 a:hover, .project-card h4 a:hover { text-decoration: underline; }
+
+/* 2. Plain section lists (Activities: Volunteer, Tutoring): bullets line up with the headings */
+.section > ul { padding-left: 20px; }
+
+/* 3. Space between institutions in Education (Resume) */
+.section > h3:not(:first-of-type) { margin-top: 16px; }
+
+/* 4. Slightly smaller section headings on phones */
+@media (max-width: 600px) {
+  h2 { font-size: 1.45rem; }
+}
+
+/* 5. Research bubbles are links to their description cards */
+a.radial-item { display: block; text-decoration: none; color: #333; cursor: pointer; }
+.interest-card:target { outline: 3px solid #00adb5; outline-offset: 2px; }
