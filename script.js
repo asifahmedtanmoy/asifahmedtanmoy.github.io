@@ -266,6 +266,8 @@
     }
 
     const open = () => {
+      // opening: animate height only (padding appears at once, as before)
+      content.style.transition = 'max-height 0.28s cubic-bezier(.22,.9,.32,1)';
       // make visible
       content.hidden = false;
       // force a computed pixel start value to ensure a clean transition
@@ -273,7 +275,12 @@
       // allow the browser to paint and then clear to 'none' after completed
       requestAnimationFrame(() => {
         // if the element was previously 'none', keep it numeric for the animation
-        content.style.maxHeight = content.scrollHeight + 'px';
+        // include the full height of any photo gallery that is still unfolding inside, so the panel opens to its real size in one smooth motion
+        let hiddenGallery = 0;
+        content.querySelectorAll('.project-gallery--static').forEach((g) => {
+          hiddenGallery += Math.max(0, g.scrollHeight - g.clientHeight);
+        });
+        content.style.maxHeight = (content.scrollHeight + hiddenGallery) + 'px';
       });
 
       button.setAttribute('aria-expanded','true');
@@ -291,6 +298,8 @@
     };
 
     const close = () => {
+      // closing: shrink padding and margin together with the height, so the panel closes fully smoothly with no jump at the end
+      content.style.transition = 'max-height 0.28s cubic-bezier(.22,.9,.32,1), padding 0.28s cubic-bezier(.22,.9,.32,1), margin 0.28s cubic-bezier(.22,.9,.32,1)';
       // If currently 'none', set it to actual height so collapse animates
       const computedMax = getComputedStyle(content).maxHeight;
       if (computedMax === 'none') {
