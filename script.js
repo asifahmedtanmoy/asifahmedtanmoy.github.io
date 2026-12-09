@@ -465,3 +465,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   });
 })();
+
+// Back to top button (added Dec 2026): appears after about one screen of scrolling, on every page
+(function backToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.title = 'Back to top';
+  btn.innerHTML = '<span class="to-top-arrow" aria-hidden="true"></span>';
+  document.body.appendChild(btn);
+  const update = () => { btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9); };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
