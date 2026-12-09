@@ -334,7 +334,29 @@
     const toggle = (e) => {
       if (e && (e.target.tagName === 'A' || e.target.closest && e.target.closest('a'))) return;
       const cur = button.getAttribute('aria-expanded') === 'true';
-      if (cur) close(); else open();
+      if (cur) close(); else {
+        open(); showFromTop();
+        // near the end of the page the screen can only scroll once the section has grown, so check again when the opening finishes
+        // (skipped if the visitor scrolls by hand in the meantime)
+        let moved = false;
+        const mark = () => { moved = true; };
+        const evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+        evs.forEach((ev) => window.addEventListener(ev, mark, { passive: true, once: true }));
+        const retry = () => { if (!moved) showFromTop(); };
+        setTimeout(retry, 340);
+        setTimeout(() => { retry(); evs.forEach((ev) => window.removeEventListener(ev, mark)); }, 800);
+      }
+    };
+
+    // after opening, bring the section's title bar to the top of the screen, so the section is read from its beginning
+    const showFromTop = () => {
+      const nav = document.querySelector('nav');
+      const navPos = nav ? getComputedStyle(nav).position : '';
+      const offset = (navPos === 'fixed' || navPos === 'sticky') ? nav.offsetHeight + 12 : 12;
+      const target = Math.max(0, button.getBoundingClientRect().top + window.scrollY - offset);
+      if (Math.abs(target - window.scrollY) < 4) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
     };
 
     button.addEventListener('click', toggle);
