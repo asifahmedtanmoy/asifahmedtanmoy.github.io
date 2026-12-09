@@ -1157,3 +1157,16 @@ footer { position: static; margin-top: auto; }
 }
 /* Current Projects gallery: line photos up along the top of each row (one caption is three lines long) */
 #collapsible-current-1 + .content .project-gallery--static .grid { align-items: start; }
+
+/* Current Projects: labels above the undoped and Cu substituted photo sets (added Dec 2026) */
+.content .gallery-label {
+  margin: 1.4rem 0 0;
+  font-weight: 600;
+  color: #222;
+}
+.content .gallery-label + .project-gallery--static { margin-top: 0.4rem; }
+/* centre a single photo left over on the last row of the three column layout */
+@media (min-width: 769px) {
+  #collapsible-current-1 + .content .project-gallery--static .grid > figure:last-child:nth-child(3n+1) { grid-column: 2; }
+}
+.gallery-label .nowrap { white-space: nowrap; }
