@@ -1197,3 +1197,4 @@ footer { position: static; margin-top: auto; }
 .photo-toggle[aria-expanded="true"] .photo-toggle-arrow { transform: translateY(2px) rotate(-135deg); }
 .photo-panel { overflow: hidden; transition: max-height 0.45s cubic-bezier(.22,.9,.32,1); }
 @media (prefers-reduced-motion: reduce) { .photo-panel, .photo-toggle-arrow { transition: none; } }
+figcaption .nowrap { white-space: nowrap; }
