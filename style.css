@@ -1130,3 +1130,16 @@ footer { position: static; margin-top: auto; }
   .slide-dots span.on { background: #00adb5; transform: scale(1.3); }
 }
 @media (min-width: 769px) { .slide-dots { display: none; } }
+
+/* Phone slideshow fix (added Dec 2026): the older mobile rule above switches off all touch on these galleries,
+   which also blocked swiping. Let the slideshow strip itself take sideways swipes and vertical page scrolls,
+   while the photos stay non-clickable as before. */
+@media (max-width: 768px) {
+  #collapsible-1 + .content .project-gallery--static,
+  #collapsible-3 + .content .project-gallery--static { touch-action: pan-x pan-y !important; }
+  #collapsible-1[aria-expanded="true"] + .content .project-gallery--static .grid,
+  #collapsible-3[aria-expanded="true"] + .content .project-gallery--static .grid {
+    pointer-events: auto !important;
+    touch-action: pan-x pan-y !important;
+  }
+}
