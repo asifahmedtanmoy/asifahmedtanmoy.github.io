@@ -1209,3 +1209,12 @@ figcaption .nowrap { white-space: nowrap; }
   .edu-entry { gap: 12px; }
   .edu-logo { width: 46px; height: 46px; }
 }
+
+/* Activities: club logo tile beside each club's roles (added Dec 2026) */
+.club-entry { display: flex; align-items: center; gap: 18px; }
+.club-entry > ul { flex: 1 1 auto; min-width: 0; margin: 0; }
+.club-logo { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+@media (max-width: 600px) {
+  .club-entry { gap: 12px; align-items: flex-start; }
+  .club-logo { width: 48px; height: 48px; border-radius: 10px; }
+}
