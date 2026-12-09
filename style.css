@@ -1167,7 +1167,12 @@ footer { position: static; margin-top: auto; }
 .content .gallery-label + .project-gallery--static { margin-top: 0.4rem; }
 /* centre a single photo left over on the last row of the three column layout */
 @media (min-width: 769px) {
-  #collapsible-current-1 + .content .project-gallery--static .grid > figure:last-child:nth-child(3n+1) { grid-column: 2; }
+  /* six narrow tracks, each photo spans two, so one or two photos left on the last row can sit centred */
+  #collapsible-current-1 + .content .project-gallery--static .grid { grid-template-columns: repeat(6, 1fr); }
+  #collapsible-current-1 + .content .project-gallery--static .grid > figure { grid-column: span 2; }
+  #collapsible-current-1 + .content .project-gallery--static .grid > figure:last-child:nth-child(3n+1) { grid-column: 3 / 5; }
+  #collapsible-current-1 + .content .project-gallery--static .grid > figure:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / 4; }
+  #collapsible-current-1 + .content .project-gallery--static .grid > figure:last-child:nth-child(3n+2) { grid-column: 4 / 6; }
 }
 .gallery-label .nowrap { white-space: nowrap; }
 
