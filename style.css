@@ -1221,3 +1221,4 @@ figcaption .nowrap { white-space: nowrap; }
 /* BADHAN: logo lines up with the first role rather than the middle of the list */
 .club-entry--top { align-items: flex-start; margin-top: 6px; }
 .club-entry--top > ul { padding-left: 20px; }
+.org-note { margin: 0 0 14px; color: #444; }
