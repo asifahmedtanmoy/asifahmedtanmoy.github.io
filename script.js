@@ -490,3 +490,18 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
+
+// Footer email icon (added Dec 2026): same behaviour as the Contacts page Gmail button.
+// On a computer a mailto link does nothing unless a mail program is set up, so open Gmail's compose window in a new tab instead.
+// On phones the mailto link is kept, which opens the phone's mail app.
+(function footerEmail() {
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent);
+  if (isMobile) return;
+  document.addEventListener('click', function (ev) {
+    const a = ev.target.closest && ev.target.closest('.footer-contact a[href^="mailto:"]');
+    if (!a) return;
+    ev.preventDefault();
+    const to = a.getAttribute('href').replace(/^mailto:/i, '').split(/[?&]/)[0];
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to), '_blank', 'noopener');
+  });
+})();
