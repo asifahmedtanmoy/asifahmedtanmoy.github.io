@@ -1143,3 +1143,17 @@ footer { position: static; margin-top: auto; }
     touch-action: pan-x pan-y !important;
   }
 }
+
+/* ===== Current Projects photo gallery (added Dec 2026): same look as the thesis gallery ===== */
+#collapsible-current-1 + .content .project-gallery--static { pointer-events: none; }
+#collapsible-current-1[aria-expanded="false"] + .content .project-gallery--static { opacity: 0; }
+@media (max-width: 768px) {
+  /* phones: swipeable slideshow, photos stay non-clickable */
+  #collapsible-current-1 + .content .project-gallery--static { touch-action: pan-x pan-y; }
+  #collapsible-current-1[aria-expanded="true"] + .content .project-gallery--static .grid {
+    pointer-events: auto;
+    touch-action: pan-x pan-y;
+  }
+}
+/* Current Projects gallery: line photos up along the top of each row (one caption is three lines long) */
+#collapsible-current-1 + .content .project-gallery--static .grid { align-items: start; }
