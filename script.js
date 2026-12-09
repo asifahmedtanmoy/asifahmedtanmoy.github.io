@@ -475,7 +475,13 @@ document.addEventListener("DOMContentLoaded", () => {
   btn.title = 'Back to top';
   btn.innerHTML = '<span class="to-top-arrow" aria-hidden="true"></span>';
   document.body.appendChild(btn);
-  const update = () => { btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9); };
+  const update = () => {
+    const footer = document.querySelector('footer'); // looked up each time: the script loads before the footer on these pages
+    btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9);
+    // when the footer comes into view, rise above it so the footer text and icons stay uncovered
+    const overlap = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
+    btn.style.bottom = overlap > 0 ? (overlap + 12) + 'px' : '';
+  };
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
