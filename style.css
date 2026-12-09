@@ -1216,7 +1216,7 @@ figcaption .nowrap { white-space: nowrap; }
 .club-logo { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
 @media (max-width: 600px) {
   .club-entry { gap: 12px; align-items: flex-start; }
-  .club-logo { width: 48px; height: 48px; border-radius: 10px; }
+  .club-logo { width: 40px; height: 40px; border-radius: 9px; }
 }
 /* BADHAN: logo lines up with the first role rather than the middle of the list */
 .club-entry--top { align-items: flex-start; margin-top: 6px; }
