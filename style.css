@@ -1199,8 +1199,13 @@ footer { position: static; margin-top: auto; }
 @media (prefers-reduced-motion: reduce) { .photo-panel, .photo-toggle-arrow { transition: none; } }
 figcaption .nowrap { white-space: nowrap; }
 
-/* Resume: BUET photo under the BUET education entry, same layout on every screen (added Dec 2026) */
-.edu-entry { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.edu-entry .edu-text { min-width: 0; }
-.edu-photo { width: 100%; max-width: 380px; height: auto; border-radius: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.12); margin-bottom: 14px; }
-@media (max-width: 600px) { .edu-photo { max-width: 300px; } }
+/* Resume: institution logo beside each education entry (added Dec 2026) */
+.edu-entry { display: flex; align-items: flex-start; gap: 18px; }
+.edu-entry + .edu-entry { margin-top: 18px; }
+.edu-entry .edu-text { flex: 1 1 auto; min-width: 0; }
+.edu-entry .edu-text h3 { margin-top: 0; }
+.edu-logo { flex: 0 0 auto; width: 64px; height: 64px; object-fit: contain; margin-top: 2px; }
+@media (max-width: 600px) {
+  .edu-entry { gap: 12px; }
+  .edu-logo { width: 46px; height: 46px; }
+}
