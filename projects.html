@@ -56,7 +56,9 @@
     <li>Preparing electrode slurries (oxide, conductive carbon and PVDF binder in NMP) and drop casting them on graphite electrodes.</li>
     <li>Evaluating charge storage by CV, GCD and EIS in a three-electrode cell in aqueous KOH.</li>
   </ul>
-  <!-- === Current project photos (static, not part of the gallery viewer) === -->
+  <!-- === Current project photos (static, not part of the gallery viewer), folded behind a button === -->
+  <button type="button" class="photo-toggle" aria-expanded="false" aria-controls="current-1-photos"><span class="photo-toggle-text">Show lab photos</span><span class="photo-toggle-arrow" aria-hidden="true"></span></button>
+  <div id="current-1-photos" class="photo-panel">
   <p class="gallery-label">Undoped La₂CoMnO₆ <span class="nowrap">(x = 0)</span></p>
   <div class="project-gallery project-gallery--static" aria-hidden="true">
     <div class="grid">
@@ -118,6 +120,7 @@
         <figcaption>Ground Xerogel (dried 22 h at 120 °C)</figcaption>
       </figure>
     </div>
+  </div>
   </div>
 </div>
 <!-- === End current project 1 === -->
@@ -302,6 +305,32 @@
       var box = btn && btn.nextElementSibling;
       if (btn && box && btn.getAttribute('aria-expanded') === 'true') box.style.maxHeight = 'none';
     });
+
+    // Current Projects photos: folded by default, the button shows or hides them with a smooth slide
+    (function () {
+      var t = document.querySelector('.photo-toggle');
+      var panel = document.getElementById('current-1-photos');
+      if (!t || !panel) return;
+      var label = t.querySelector('.photo-toggle-text');
+      panel.style.maxHeight = '0px';
+      panel.setAttribute('aria-hidden', 'true');
+      t.addEventListener('click', function () {
+        var opening = t.getAttribute('aria-expanded') !== 'true';
+        t.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', opening ? 'false' : 'true');
+        label.textContent = opening ? 'Hide lab photos' : 'Show lab photos';
+        if (opening) {
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          void panel.offsetHeight;
+          panel.style.maxHeight = '0px';
+        }
+      });
+      panel.addEventListener('transitionend', function (e) {
+        if (e.target === panel && e.propertyName === 'max-height' && t.getAttribute('aria-expanded') === 'true') panel.style.maxHeight = 'none';
+      });
+    })();
   </script>
 
   <footer>

@@ -1170,3 +1170,25 @@ footer { position: static; margin-top: auto; }
   #collapsible-current-1 + .content .project-gallery--static .grid > figure:last-child:nth-child(3n+1) { grid-column: 2; }
 }
 .gallery-label .nowrap { white-space: nowrap; }
+
+/* Current Projects: "Show lab photos" button, photos folded until it is pressed (added Dec 2026) */
+.photo-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 1.1rem 0 0.6rem;
+  padding: 8px 18px;
+  font: inherit; font-size: 0.95rem; font-weight: 600;
+  color: #00adb5; background: transparent;
+  border: 2px solid #00adb5; border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.photo-toggle:hover, .photo-toggle:focus-visible { background: #00adb5; color: #fff; outline: none; }
+.photo-toggle-arrow {
+  width: 8px; height: 8px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.3s;
+}
+.photo-toggle[aria-expanded="true"] .photo-toggle-arrow { transform: translateY(2px) rotate(-135deg); }
+.photo-panel { overflow: hidden; transition: max-height 0.45s cubic-bezier(.22,.9,.32,1); }
+@media (prefers-reduced-motion: reduce) { .photo-panel, .photo-toggle-arrow { transition: none; } }
