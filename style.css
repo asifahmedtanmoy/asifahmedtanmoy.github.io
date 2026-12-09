@@ -1093,3 +1093,40 @@ footer { position: static; margin-top: auto; }
   .contact-info { column-gap: 60px; row-gap: 35px; }
   .contact-info .contact-icon-block:first-child { order: 3; flex-basis: 100%; }
 }
+
+/* ===== Motion effects (added Dec 2026): page fade, smooth scroll, fade-in on scroll, Home entrance, phone photo slideshow. Switched off for visitors who ask for reduced motion. ===== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 2. Smooth fade between pages (Chrome, Edge, Safari; other browsers just load normally) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+
+  /* 4. Smooth scrolling (Research bubbles glide to their card) */
+  html { scroll-behavior: smooth; }
+
+  /* 3. Sections fade up the first time they scroll into view */
+  .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* 5. Home page entrance */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .home-section #profileImg { animation: fadeUp 0.6s ease both; }
+  .home-text > h1 { animation: fadeUp 0.6s ease 0.15s both; }
+  .home-text > p { animation: fadeUp 0.6s ease 0.3s both; }
+  .home-text > p + p { animation-delay: 0.42s; }
+  .home-text > .home-contact-links { animation: fadeUp 0.6s ease 0.55s both; }
+}
+
+/* 1. Phones: thesis and SolidWorks photos become a swipeable slideshow */
+@media (max-width: 768px) {
+  .project-gallery--static .grid {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .project-gallery--static .grid::-webkit-scrollbar { display: none; }
+  .project-gallery--static .grid > figure { flex: 0 0 100%; scroll-snap-align: center; margin: 0; }
+  .slide-dots { display: flex; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+  .slide-dots span { width: 8px; height: 8px; border-radius: 50%; background: #c7c7c7; transition: background 0.3s, transform 0.3s; }
+  .slide-dots span.on { background: #00adb5; transform: scale(1.3); }
+}
+@media (min-width: 769px) { .slide-dots { display: none; } }

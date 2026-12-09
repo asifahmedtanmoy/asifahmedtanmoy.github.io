@@ -418,3 +418,28 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+// ===== Motion effects (added Dec 2026): fade-in on scroll, dots for the phone photo slideshows =====
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 3. reveal on scroll
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    var targets = document.querySelectorAll('.container > .section, .interest-card, .skill-card, .project-card');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
+  }
+  // 1. dots for phone slideshows
+  document.querySelectorAll('.project-gallery--static .grid').forEach(function (grid) {
+    var figs = grid.querySelectorAll('figure'); if (figs.length < 2) return;
+    var dots = document.createElement('div'); dots.className = 'slide-dots';
+    figs.forEach(function (_, i) { var s = document.createElement('span'); if (i === 0) s.className = 'on'; dots.appendChild(s); });
+    grid.after(dots);
+    grid.addEventListener('scroll', function () {
+      var i = Math.round(grid.scrollLeft / grid.clientWidth);
+      dots.querySelectorAll('span').forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    }, { passive: true });
+  });
+})();
