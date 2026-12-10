@@ -505,3 +505,12 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to), '_blank', 'noopener');
   });
 })();
+
+// Menu bar: add a soft shadow once the page is scrolled, so it reads as floating over the content (added Dec 2026)
+(function navShadow() {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('nav-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
