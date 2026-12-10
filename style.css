@@ -1254,3 +1254,29 @@ footer p { margin: 0; }
 @media (max-width: 600px) { .footer-contact { gap: 34px; } .footer-contact svg { width: 22px; height: 22px; } }
 .org-note a { color: #00adb5; text-decoration: none; font-weight: 600; }
 .org-note a:hover, .org-note a:focus-visible { text-decoration: underline; }
+
+/* Inline text links (thesis supervisor, Dec 2026) */
+a.inline-link { color: #00adb5; text-decoration: none; font-weight: 600; }
+a.inline-link:hover, a.inline-link:focus-visible { text-decoration: underline; }
+
+/* Home: Latest News box (added Dec 2026) */
+.home-news {
+  margin-top: 30px; padding: 16px 20px 14px;
+  background: #fff; border-left: 4px solid #00adb5; border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+  text-align: left;
+}
+.home-news h2 { font-size: 1.1rem; margin: 0 0 10px; color: #222; }
+.home-news h2 { border-bottom: none; padding-bottom: 0; display: block; }
+.home-news ul { list-style: none; margin: 0; padding: 0; }
+.home-news li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid #eee; font-size: 0.98rem; color: #444; line-height: 1.45; }
+.home-news li:first-child { border-top: none; }
+.home-news .news-date { flex: 0 0 76px; font-weight: 600; color: #00adb5; white-space: nowrap; }
+@media (max-width: 600px) {
+  .home-news { padding: 14px 14px 12px; }
+  .home-news li { flex-direction: column; gap: 2px; }
+  .home-news .news-date { flex: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .home-text > .home-news { animation: fadeUp 0.6s ease 0.7s both; } }
+/* Home on phones: the big Gmail, LinkedIn and GitHub logos are right above, so the footer icons are left out there */
+@media (max-width: 600px) { .footer-contact--home { display: none; } }
