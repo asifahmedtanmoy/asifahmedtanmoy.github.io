@@ -350,7 +350,22 @@
         panel.setAttribute('aria-hidden', opening ? 'false' : 'true');
         label.textContent = opening ? 'Hide lab photos' : 'Show lab photos';
         if (opening) {
+          // stop the browser from holding the view on the content below (which would land you at the end of the photos)
+          document.documentElement.style.overflowAnchor = 'none';
           panel.style.maxHeight = panel.scrollHeight + 'px';
+          // bring the button to the top of the screen so the photos are seen from the first one
+          var nav = document.querySelector('nav');
+          var off = (nav ? nav.offsetHeight : 0) + 12;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var toTop = function () {
+            var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
+            if (Math.abs(y - window.scrollY) > 3) window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+          };
+          var moved = false, mark = function () { moved = true; };
+          ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
+          toTop();
+          setTimeout(function () { if (!moved) toTop(); }, 480);
+          setTimeout(function () { document.documentElement.style.overflowAnchor = ''; }, 1200);
         } else {
           panel.style.maxHeight = panel.scrollHeight + 'px';
           void panel.offsetHeight;
