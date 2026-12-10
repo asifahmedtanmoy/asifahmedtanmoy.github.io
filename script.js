@@ -233,6 +233,11 @@
   };
 
   const buttons = Array.from(document.querySelectorAll('.collapsible'));
+  // Optional limit on open sections (Projects page: data-max-open="2" on <body>).
+  // Opening one more closes the section that was opened longest ago; the two most recent stay open.
+  const maxOpen = parseInt(document.body.getAttribute('data-max-open') || '0', 10);
+  const openOrder = [];
+  const closers = new Map();
   buttons.forEach((button) => {
     const content = findNextContent(button);
     if (!content) return;
@@ -331,11 +336,24 @@
       content.addEventListener('transitionend', onEndHide);
     };
 
+    closers.set(button, close);
+    if (button.getAttribute('aria-expanded') === 'true') openOrder.push(button);
+    const forget = () => { const i = openOrder.indexOf(button); if (i > -1) openOrder.splice(i, 1); };
+
     const toggle = (e) => {
       if (e && (e.target.tagName === 'A' || e.target.closest && e.target.closest('a'))) return;
       const cur = button.getAttribute('aria-expanded') === 'true';
-      if (cur) close(); else {
-        open(); showFromTop();
+      if (cur) { close(); forget(); } else {
+        open();
+        forget(); openOrder.push(button);
+        if (maxOpen > 0) {
+          while (openOrder.length > maxOpen) {
+            const oldest = openOrder.shift();
+            const shut = closers.get(oldest);
+            if (shut) shut();
+          }
+        }
+        showFromTop();
         // near the end of the page the screen can only scroll once the section has grown, so check again when the opening finishes
         // (skipped if the visitor scrolls by hand in the meantime)
         let moved = false;
