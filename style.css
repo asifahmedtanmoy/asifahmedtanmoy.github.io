@@ -1252,3 +1252,5 @@ footer { z-index: 1; }
 .footer-contact svg { width: 20px; height: 20px; fill: currentColor; display: block; }
 footer p { margin: 0; }
 @media (max-width: 600px) { .footer-contact { gap: 34px; } .footer-contact svg { width: 22px; height: 22px; } }
+.org-note a { color: #00adb5; text-decoration: none; font-weight: 600; }
+.org-note a:hover, .org-note a:focus-visible { text-decoration: underline; }
