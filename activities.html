@@ -43,7 +43,7 @@
       <h2>Extracurriculars & Leadership Roles (BUET)</h2>
       <p class="collapsible-hint">Click on each section below to expand</p>
 
-      <button class="collapsible">
+      <button id="collapsible-debating" class="collapsible" aria-expanded="true">
   <span class="collapsible-text">BUET Debating Club (BUETDC, 3 years)</span>
   <span class="arrow"></span>
 </button>
@@ -119,6 +119,14 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // Debating Club starts open: once the page (and its logo) finish loading, let it fit its full content
+    window.addEventListener('load', function () {
+      var btn = document.getElementById('collapsible-debating');
+      var box = btn && btn.nextElementSibling;
+      if (btn && box && btn.getAttribute('aria-expanded') === 'true') box.style.maxHeight = 'none';
+    });
+  </script>
 
   <footer>
   <div class="footer-contact">
