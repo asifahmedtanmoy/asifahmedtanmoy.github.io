@@ -1302,3 +1302,6 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 @media (max-width: 600px) {
   .collapsible:has(.status-tag) .collapsible-text { flex-basis: 100%; }
 }
+/* Current Projects photos: keep each photo centred over its caption, with captions no wider than the photo area */
+#current-1-photos .project-gallery--static figure { display: flex; flex-direction: column; align-items: center; }
+#current-1-photos .project-gallery--static figcaption { max-width: 280px; }
