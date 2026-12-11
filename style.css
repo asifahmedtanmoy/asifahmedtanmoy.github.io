@@ -1340,3 +1340,4 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 @media (max-width: 600px) { .club-photo { width: 170px; } }
 /* club logos sit level with the first role, now that sections hold highlights and pictures */
 .club-entry { align-items: flex-start; }
+.club-photo--wide { width: 320px; max-width: 100%; display: block; }
