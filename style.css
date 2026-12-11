@@ -1305,3 +1305,12 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 /* Current Projects photos: keep each photo centred over its caption, with captions no wider than the photo area */
 #current-1-photos .project-gallery--static figure { display: flex; flex-direction: column; align-items: center; }
 #current-1-photos .project-gallery--static figcaption { max-width: 280px; }
+
+/* Activities: highlights under each club's roles (added Dec 2026) */
+.club-entry > .club-body { flex: 1 1 auto; min-width: 0; }
+.club-body > ul:first-child { margin: 0; }
+.club-entry--top > .club-body > ul:first-child { padding-left: 20px; }
+.club-hl-title { margin: 12px 0 4px; font-weight: 600; color: #00adb5; font-size: 0.95rem; }
+.club-body > ul.club-hl { margin: 0; list-style: disc; }
+.club-entry--top > .club-body > ul.club-hl { padding-left: 20px; }
+.club-body > ul.club-hl li { margin: 3px 0; }
