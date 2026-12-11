@@ -1354,3 +1354,7 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
   .club-media > .club-photo--wide { width: 100%; }
   .club-media > .club-photo--square { width: 200px; }
 }
+/* Dance Club row: poster and square photo the same height (240 px) */
+.club-media > .club-photo--poster { width: 170px; }
+.club-media > .club-photo--tall { width: 240px; }
+@media (max-width: 600px) { .club-media > .club-photo--tall { width: 240px; } }
