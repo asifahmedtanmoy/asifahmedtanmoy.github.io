@@ -1341,3 +1341,16 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 /* club logos sit level with the first role, now that sections hold highlights and pictures */
 .club-entry { align-items: flex-start; }
 .club-photo--wide { width: 320px; max-width: 100%; display: block; }
+
+/* Activities: magazine card and event photos side by side, wrapping on narrow screens (added Dec 2026) */
+.club-media { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 18px; margin-top: 14px; }
+.club-media > .mag-card { margin-top: 0; flex: 1 1 340px; max-width: 460px; }
+.club-media > .club-photo { margin-top: 0; }
+.club-media > .club-photo--wide { width: 300px; }
+.club-media > .club-photo--square { width: 180px; }
+@media (max-width: 600px) {
+  .club-media { gap: 14px; }
+  .club-media > .mag-card { flex-basis: 100%; max-width: 100%; }
+  .club-media > .club-photo--wide { width: 100%; }
+  .club-media > .club-photo--square { width: 200px; }
+}
