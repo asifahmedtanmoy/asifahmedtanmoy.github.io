@@ -534,7 +534,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 // Scroll hint (added Dec 2026): on pages marked data-scroll-hint, the open first section can fill the screen, so one second after the page opens the bottom edge fades out with a small bouncing arrow, showing there is more below.
-// It goes away for good as soon as the reader scrolls; tapping the arrow jumps to the next section. Shown on any screen, only when a section is hidden below.
+// It goes away for good as soon as the reader scrolls; tapping the arrow moves the page down a little. Shown on any screen, only when a section is hidden below.
 (function scrollHint() {
   if (!document.body || !document.body.hasAttribute('data-scroll-hint')) return;
   let used = false;
@@ -543,9 +543,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener('load', () => {
     setTimeout(() => {
       if (used) return;
-      const nextTarget = () => Array.from(document.querySelectorAll('.section > h2, .collapsible'))
-        .find((el) => el.getBoundingClientRect().top > window.innerHeight - 40);
-      if (!nextTarget()) return; // nothing hidden below the first screen
+      const items = Array.from(document.querySelectorAll('.section > h2, .collapsible, .interest-card, .skill-card'));
+      if (!items.some((el) => el.getBoundingClientRect().top > window.innerHeight - 40)) return; // nothing hidden below the first screen
       const hint = document.createElement('div');
       hint.className = 'scroll-fade';
       hint.innerHTML = '<button type="button" class="scroll-fade-ring" aria-label="Scroll to the next section"><span class="scroll-fade-chev" aria-hidden="true"></span></button>';
@@ -559,11 +558,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const onScroll = () => { if (Math.abs(window.scrollY - y0) > 40) hide(); };
       window.addEventListener('scroll', onScroll, { passive: true });
       hint.querySelector('button').addEventListener('click', () => {
-        const t = nextTarget();
         hide();
-        if (!t) return;
+        // move down a little (about half a screen), not a full section jump
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 78, behavior: reduce ? 'auto' : 'smooth' });
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.5), behavior: reduce ? 'auto' : 'smooth' });
       });
       requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('show')));
     }, 1000);
