@@ -1331,3 +1331,12 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 .mag-btn { white-space: nowrap; align-self: flex-start; margin-top: 4px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #00adb5; color: #00adb5; font-weight: 600; font-size: 0.85rem; }
 .mag-card:hover .mag-btn { background: #00adb5; color: #fff; }
 @media (max-width: 600px) { .mag-card { gap: 12px; } .mag-card img { width: 70px; } }
+
+/* Activities: event poster shown as a photo (added Dec 2026) */
+.club-photo { margin: 14px 0 0; width: 210px; text-align: center; }
+.club-photo img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); cursor: zoom-in; transition: transform 0.2s, box-shadow 0.2s; }
+.club-photo img:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+.club-photo figcaption { margin-top: 8px; font-size: 0.9rem; color: #555; line-height: 1.35; }
+@media (max-width: 600px) { .club-photo { width: 170px; } }
+/* club logos sit level with the first role, now that sections hold highlights and pictures */
+.club-entry { align-items: flex-start; }
