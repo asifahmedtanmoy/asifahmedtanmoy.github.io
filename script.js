@@ -558,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener('load', () => {
     setTimeout(() => {
       if (used) return;
-      const items = Array.from(document.querySelectorAll('.section > h2, .collapsible, .interest-card, .skill-card'));
+      const items = Array.from(document.querySelectorAll('.section > h2, .collapsible, .interest-card, .skill-card, .featured-projects > h2, .fp-card'));
       if (!items.some((el) => el.getBoundingClientRect().top > window.innerHeight - 40)) return; // nothing hidden below the first screen
       const hint = document.createElement('div');
       hint.className = 'scroll-fade';
