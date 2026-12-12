@@ -608,7 +608,10 @@ document.addEventListener("DOMContentLoaded", () => {
     track.classList.toggle('is-animating', !!animate);
     track.style.transform = 'translateX(' + (-idx * 100) + '%)';
   };
-  const mark = () => dots.forEach((d, k) => d.classList.toggle('active', k === i % n));
+  const mark = () => {
+    dots.forEach((d, k) => d.classList.toggle('active', k === i % n));
+    root.dispatchEvent(new CustomEvent('slidechange', { detail: i % n }));
+  };
   const go = (idx) => {
     if (idx < 0) { place(n, false); void track.offsetWidth; idx = n - 1; } // from first back to last via the clone
     i = idx; place(i, true); mark();
@@ -664,5 +667,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // a drag should not count as a click on the slide's link
   root.addEventListener('click', (e) => { if (moved && e.target.closest('.is-slide')) { e.preventDefault(); moved = false; } }, true);
 
+  // let the page steer the slideshow (side-by-side layout): show slide k and hold autoplay for a moment
+  let hold = null;
+  root.showSlide = (k) => {
+    if (k !== i % n) go(k);
+    stop(); clearTimeout(hold);
+    hold = setTimeout(start, 4000);
+  };
+
   place(0, false); mark(); start();
+})();
+
+// Research Interests, wide screens (added Dec 2026): the slideshow follows the card in the middle of the screen
+// or the card under the mouse, and the card that matches the current slide is gently highlighted.
+(function interestSync() {
+  const slider = document.getElementById('interestSlider');
+  const cards = Array.from(document.querySelectorAll('.interest-layout .interest-card'));
+  if (!slider || !cards.length || !slider.showSlide) return;
+  const wide = window.matchMedia('(min-width: 1024px)');
+  slider.addEventListener('slidechange', (e) => {
+    cards.forEach((c, k) => c.classList.toggle('is-current', wide.matches && k === e.detail));
+  });
+  let userScrolled = false;
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, () => { userScrolled = true; }, { passive: true }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!wide.matches || !userScrolled) return;
+      entries.forEach((en) => { if (en.isIntersecting) slider.showSlide(cards.indexOf(en.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    cards.forEach((c) => io.observe(c));
+  }
+  cards.forEach((c, k) => c.addEventListener('mouseenter', () => { if (wide.matches) slider.showSlide(k); }));
 })();
