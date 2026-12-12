@@ -1380,3 +1380,26 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 }
 @keyframes scrollHintBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-fade-ring { animation: none; } .scroll-fade { transition: none; } }
+
+/* Software card: logo tiles with the name below, styled like the Home page contact logos (added Dec 2026).
+   Logos are each maker's own marks; MATLAB, C++, HTML5 from Devicon (MIT), ImageJ from Simple Icons (CC0) */
+.sw-grid { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 8px; }
+.sw-item { width: 70px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sw-tile {
+  width: 48px; height: 48px; border-radius: 10px; background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.25s ease;
+}
+.sw-item:hover .sw-tile { transform: translateY(-4px); }
+.sw-tile img { width: 32px; height: 32px; object-fit: contain; }
+.sw-name { margin-top: 7px; font-size: 0.8rem; line-height: 1.25; color: #333; }
+@media (max-width: 600px) {
+  .sw-grid { gap: 12px 6px; }
+  .sw-item { width: 72px; }
+  .sw-tile { width: 44px; height: 44px; }
+  .sw-tile img { width: 28px; height: 28px; }
+}
+/* Software card without the yellow box: the logo tiles sit straight on the page */
+.skill-card.skill-card--plain { background: transparent; box-shadow: none; }
+.skill-card.skill-card--plain:hover { transform: none; box-shadow: none; }
