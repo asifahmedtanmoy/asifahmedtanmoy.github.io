@@ -549,6 +549,10 @@ document.addEventListener("DOMContentLoaded", () => {
       hint.className = 'scroll-fade';
       hint.innerHTML = '<button type="button" class="scroll-fade-ring" aria-label="Scroll to the next section"><span class="scroll-fade-chev" aria-hidden="true"></span></button>';
       document.body.appendChild(hint);
+      // if a slideshow reaches into the bottom of the screen, drop the white fade (it would wash out the slide titles)
+      // and move the arrow to the corner so it does not sit on the slideshow's dots
+      const slider = document.querySelector('.interest-slider');
+      if (slider && slider.getBoundingClientRect().bottom > window.innerHeight - 130) hint.classList.add('scroll-fade--clear');
       const y0 = window.scrollY;
       const hide = () => {
         hint.classList.remove('show');
@@ -568,7 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 
-// Research interests slideshow (added Dec 2026): autoplay every 4 s, swipe or drag, dots, arrows, endless loop.
+// Research interests slideshow (added Dec 2026): autoplay every 2 s, swipe or drag, dots, arrows, endless loop.
 // Pauses while hovered, focused, touched or when the tab is hidden; no autoplay with reduced motion.
 (function interestSlider() {
   const root = document.getElementById('interestSlider');
@@ -582,7 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
   clone.setAttribute('aria-hidden', 'true'); clone.tabIndex = -1;
   track.appendChild(clone);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DELAY = 4000;
+  const DELAY = 2000;
   let i = 0, timer = null, paused = false;
 
   const place = (idx, animate) => {
