@@ -1538,3 +1538,7 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
   .fp-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 2px 14px; margin: 10px -2px 0; }
   .fp-card { flex: 0 0 78%; scroll-snap-align: start; }
 }
+
+/* quiet link: same colour as the text, dotted underline, teal on hover (Resume: department link under BUET) */
+a.subtle-link { color: inherit; font-weight: inherit; text-decoration: underline dotted rgba(0,0,0,0.35); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color 0.2s, text-decoration-color 0.2s; }
+a.subtle-link:hover { color: #00838a; text-decoration-color: #00adb5; }
