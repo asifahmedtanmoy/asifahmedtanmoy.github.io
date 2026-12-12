@@ -1548,7 +1548,8 @@ a.subtle-link:hover { color: #00838a; text-decoration-color: #00adb5; }
   .interest-layout { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 28px; align-items: start; margin-top: 18px; }
   .interest-layout .interest-slider {
     position: sticky; top: 86px; margin: 0;
-    width: 100%; aspect-ratio: 1 / 1; max-height: calc(100vh - 110px);
+    /* square when there is room; on short screens it gets less tall so the whole slideshow fits on the first screen, below the heading */
+    width: 100%; aspect-ratio: 1 / 1; max-height: max(300px, calc(100vh - 230px));
   }
   .interest-layout .interest-list { margin-top: 0; }
   .interest-layout .interest-card { transition: box-shadow 0.3s ease, transform 0.3s ease; }
