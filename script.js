@@ -393,6 +393,21 @@
       }
     });
   });
+
+  // a link such as projects.html#collapsible-1 (from the Home page) opens that section and shows it from its title
+  const hashId = decodeURIComponent((window.location.hash || '').slice(1));
+  const target = hashId && document.getElementById(hashId);
+  if (target && target.classList.contains('collapsible')) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    setTimeout(() => {
+      if (target.getAttribute('aria-expanded') !== 'true') target.click();
+      else {
+        const nav = document.querySelector('nav');
+        const off = nav ? nav.offsetHeight + 12 : 12;
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' });
+      }
+    }, 80);
+  }
 })(); // end collapsibles
 
 
