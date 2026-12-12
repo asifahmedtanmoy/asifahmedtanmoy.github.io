@@ -1486,3 +1486,31 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 @media (prefers-reduced-motion: reduce) { .is-track.is-animating { transition: none; } }
 .scroll-fade.scroll-fade--clear { background: none; }
 .scroll-fade--clear .scroll-fade-ring { left: auto; right: 18px; margin-left: 0; }
+
+/* Skills & Techniques page (added Dec 2026) */
+.tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1040px; margin: 20px auto 10px; }
+.tech-card {
+  background: #fff; border-radius: 12px; padding: 20px 22px 22px;
+  border-top: 5px solid #FFB3BA; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+.tech-card--sw { grid-column: 1 / -1; }
+.tech-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tech-head h3 { margin: 0; font-size: 1.12rem; color: #222; }
+.tech-icon { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+.tech-icon svg { width: 34px; height: 34px; }
+.tech-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-tags li { padding: 6px 13px; border-radius: 999px; font-size: 0.92rem; line-height: 1.3; color: #333; }
+.tech-note { margin: 12px 0 0; font-size: 0.88rem; color: #666; }
+.tech-card--syn { border-top-color: #FFB3BA; } .tech-card--syn .tech-icon { background: #FFE3E6; color: #D9475C; } .tech-card--syn .tech-tags li { background: #FFF0F2; }
+.tech-card--ec  { border-top-color: #BAE1FF; } .tech-card--ec  .tech-icon { background: #E2F2FF; color: #2F80C8; } .tech-card--ec  .tech-tags li { background: #EEF7FF; }
+.tech-card--ch  { border-top-color: #BAFFC9; } .tech-card--ch  .tech-icon { background: #E1FFE8; color: #27994B; } .tech-card--ch  .tech-tags li { background: #EEFFF2; }
+.tech-card--sw  { border-top-color: #FFF3BA; } .tech-card--sw  .tech-icon { background: #FFF8D9; color: #B98C00; }
+.tech-card--sw .sw-grid { margin-top: 4px; }
+@media (max-width: 980px) { .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tech-card--ch { grid-column: 1 / -1; } }
+@media (max-width: 600px) {
+  .tech-grid { grid-template-columns: 1fr; gap: 16px; }
+  .tech-card { padding: 16px 16px 18px; }
+}
+.see-more-link { text-align: center; margin: 6px 0 10px; }
+.see-more-link a { color: #00838a; font-weight: 600; text-decoration: none; }
+.see-more-link a:hover { text-decoration: underline; }
