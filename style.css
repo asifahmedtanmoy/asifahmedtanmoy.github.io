@@ -1556,3 +1556,5 @@ a.subtle-link:hover { color: #00838a; text-decoration-color: #00adb5; }
   .interest-layout .interest-card.is-current { box-shadow: 0 0 0 2px rgba(0,173,181,0.35), 0 8px 20px rgba(0,0,0,0.10); transform: translateX(-3px); }
   .interest-layout .is-title { font-size: 1.55rem; bottom: 42px; left: 24px; right: 24px; }
 }
+.photo-hide-wrap { text-align: center; margin: 4px 0 6px; }
+.photo-hide-wrap .photo-toggle { margin: 0.4rem 0 0.2rem; }

@@ -160,6 +160,8 @@
       </figure>
     </div>
   </div>
+    <!-- second button at the end of the photos, so they can be folded away without scrolling back up -->
+    <div class="photo-hide-wrap"><button type="button" class="photo-toggle photo-hide" aria-controls="current-1-photos" aria-expanded="true"><span class="photo-toggle-text">Hide lab photos</span><span class="photo-toggle-arrow" aria-hidden="true"></span></button></div>
   </div>
 </div>
 <!-- === End current project 1 === -->
@@ -368,7 +370,7 @@
 
     // Current Projects photos: folded by default, the button shows or hides them with a smooth slide
     (function () {
-      var t = document.querySelector('.photo-toggle');
+      var t = document.querySelector('.photo-toggle:not(.photo-hide)');
       var panel = document.getElementById('current-1-photos');
       if (!t || !panel) return;
       var label = t.querySelector('.photo-toggle-text');
@@ -401,6 +403,20 @@
           void panel.offsetHeight;
           panel.style.maxHeight = '0px';
         }
+      });
+      // "Hide lab photos" at the end of the photos: fold them away and bring the top button back into view
+      var hide = panel.querySelector('.photo-hide');
+      if (hide) hide.addEventListener('click', function () {
+        if (t.getAttribute('aria-expanded') !== 'true') return;
+        document.documentElement.style.overflowAnchor = 'none';
+        t.click();
+        var nav = document.querySelector('nav');
+        var off = (nav ? nav.offsetHeight : 0) + 12;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off - 120);
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+        setTimeout(function () { document.documentElement.style.overflowAnchor = ''; }, 900);
+        t.focus({ preventScroll: true });
       });
       panel.addEventListener('transitionend', function (e) {
         if (e.target === panel && e.propertyName === 'max-height' && t.getAttribute('aria-expanded') === 'true') panel.style.maxHeight = 'none';
