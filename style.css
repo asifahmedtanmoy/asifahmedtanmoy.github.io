@@ -1403,3 +1403,40 @@ nav.nav-scrolled { box-shadow: 0 3px 12px rgba(0,0,0,0.28); }
 /* Software card without the yellow box: the logo tiles sit straight on the page */
 .skill-card.skill-card--plain { background: transparent; box-shadow: none; }
 .skill-card.skill-card--plain:hover { transform: none; box-shadow: none; }
+
+/* Research interest cards: small drawn illustrations in each card's accent colour (added Dec 2026) */
+.interest-card--icon { display: flex; align-items: flex-start; gap: 16px; }
+.interest-body { flex: 1; min-width: 0; }
+.interest-icon {
+  flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: #FFE3E6; color: #D9475C;
+}
+.interest-icon svg { width: 46px; height: 46px; overflow: visible; }
+.interest-card:nth-child(2) .interest-icon { background: #E2F2FF; color: #2F80C8; }
+.interest-card:nth-child(3) .interest-icon { background: #E1FFE8; color: #27994B; }
+.interest-card:nth-child(4) .interest-icon { background: #FFF8D9; color: #B98C00; }
+.interest-card:nth-child(5) .interest-icon { background: #F1E7FF; color: #7B4FCB; }
+@media (max-width: 600px) {
+  /* phone: drawing sits beside the heading, the text runs full width underneath */
+  .interest-card--icon { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; }
+  .interest-card--icon .interest-body { display: contents; }
+  .interest-card--icon h3 { margin: 0; }
+  .interest-card--icon p { grid-column: 1 / -1; margin-top: 4px; }
+  .interest-icon { width: 44px; height: 44px; border-radius: 10px; }
+  .interest-icon svg { width: 36px; height: 36px; }
+}
+/* gentle motion only when a mouse hovers the card, never on phones, never with reduced motion */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interest-icon g { transform-box: fill-box; transform-origin: center; }
+  .interest-card:hover .ii-ions { animation: iiSlide 1.2s ease-in-out infinite; }
+  .interest-card:hover .ii-charge { animation: iiPulse 1.2s ease-in-out infinite; }
+  .interest-card:hover .ii-bubbles { animation: iiRise 1.4s ease-in-out infinite; }
+  .interest-card:hover .ii-spin { animation: iiFlip 1.6s ease-in-out infinite; }
+  .interest-card:hover .ii-sun { animation: iiTurn 6s linear infinite; }
+}
+@keyframes iiSlide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes iiPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes iiRise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-6px); opacity: 0.4; } }
+@keyframes iiFlip { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } }
+@keyframes iiTurn { to { transform: rotate(360deg); } }
