@@ -567,3 +567,83 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   });
 })();
+
+// Research interests slideshow (added Dec 2026): autoplay every 4 s, swipe or drag, dots, arrows, endless loop.
+// Pauses while hovered, focused, touched or when the tab is hidden; no autoplay with reduced motion.
+(function interestSlider() {
+  const root = document.getElementById('interestSlider');
+  if (!root) return;
+  const track = root.querySelector('.is-track');
+  const slides = Array.from(track.children);
+  const dots = Array.from(root.querySelectorAll('.is-dot'));
+  const n = slides.length;
+  if (n < 2) return;
+  const clone = slides[0].cloneNode(true); // copy of the first slide at the end, for an endless loop
+  clone.setAttribute('aria-hidden', 'true'); clone.tabIndex = -1;
+  track.appendChild(clone);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 4000;
+  let i = 0, timer = null, paused = false;
+
+  const place = (idx, animate) => {
+    track.classList.toggle('is-animating', !!animate);
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+  };
+  const mark = () => dots.forEach((d, k) => d.classList.toggle('active', k === i % n));
+  const go = (idx) => {
+    if (idx < 0) { place(n, false); void track.offsetWidth; idx = n - 1; } // from first back to last via the clone
+    i = idx; place(i, true); mark();
+  };
+  track.addEventListener('transitionend', () => {
+    if (i >= n) { i = 0; place(0, false); mark(); }
+  });
+  const next = () => go(i + 1);
+  const prev = () => go(i - 1);
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (!reduce && !paused && !document.hidden) timer = setInterval(next, DELAY); };
+
+  dots.forEach((d, k) => d.addEventListener('click', () => { go(k); start(); }));
+  root.querySelector('.is-next').addEventListener('click', () => { next(); start(); });
+  root.querySelector('.is-prev').addEventListener('click', () => { prev(); start(); });
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { paused = true; stop(); } });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { paused = false; start(); } });
+  // keyboard focus pauses too (but not the focus a tap or click leaves behind)
+  root.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { paused = true; stop(); } });
+  root.addEventListener('focusout', () => { if (!root.matches(':hover')) { paused = false; start(); } });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+  // swipe / drag
+  let x0 = null, y0 = 0, dx = 0, dragging = false, moved = false;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.is-dot, .is-arrow')) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = false; moved = false; stop();
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (x0 === null) return;
+    const ddx = e.clientX - x0, ddy = e.clientY - y0;
+    if (!dragging && Math.abs(ddx) > 8 && Math.abs(ddx) > Math.abs(ddy)) { dragging = true; if (i >= n) { i = 0; } }
+    if (!dragging) return;
+    dx = ddx; moved = true;
+    track.classList.remove('is-animating');
+    track.style.transform = 'translateX(calc(' + (-i * 100) + '% + ' + dx + 'px))';
+  });
+  const end = () => {
+    if (x0 === null) return;
+    x0 = null;
+    if (dragging) {
+      const w = root.clientWidth;
+      if (dx < -Math.min(60, w * 0.15)) next();
+      else if (dx > Math.min(60, w * 0.15)) prev();
+      else place(i, true);
+    }
+    dragging = false;
+    start();
+  };
+  root.addEventListener('pointerup', end);
+  root.addEventListener('pointercancel', end);
+  root.addEventListener('pointerleave', end);
+  // a drag should not count as a click on the slide's link
+  root.addEventListener('click', (e) => { if (moved && e.target.closest('.is-slide')) { e.preventDefault(); moved = false; } }, true);
+
+  place(0, false); mark(); start();
+})();
