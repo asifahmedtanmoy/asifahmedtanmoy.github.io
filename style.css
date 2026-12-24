@@ -1560,3 +1560,7 @@ a.subtle-link:hover { color: #00838a; text-decoration-color: #00adb5; }
 }
 .photo-hide-wrap { text-align: center; margin: 4px 0 6px; }
 .photo-hide-wrap .photo-toggle { margin: 0.4rem 0 0.2rem; }
+
+/* Resume: conference link in Publications, clearly shown as a link */
+a.pub-link { color: #00838a; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.2s; }
+a.pub-link:hover, a.pub-link:focus-visible { color: #00adb5; }
