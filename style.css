@@ -1564,3 +1564,27 @@ a.subtle-link:hover { color: #00838a; text-decoration-color: #00adb5; }
 /* Resume: conference link in Publications, clearly shown as a link */
 a.pub-link { color: #00838a; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.2s; }
 a.pub-link:hover, a.pub-link:focus-visible { color: #00adb5; }
+
+/* Current Projects: process flow diagram (synthesis to testing) */
+.process-flow { list-style: none; margin: 1.1rem 0 1.2rem; padding: 8px 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; counter-reset: pf; }
+.pf-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; counter-increment: pf; }
+.pf-icon { position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 50%; background: #e6f7f8; color: #00838a; border: 2px solid #00adb5; display: grid; place-items: center; }
+.pf-icon svg { width: 30px; height: 30px; }
+.pf-icon::after { content: counter(pf); position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: #00adb5; color: #fff; font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; }
+.pf-step:not(:last-child)::before { content: ""; position: absolute; top: 29px; left: calc(50% + 34px); right: calc(-50% + 34px); border-top: 2px dashed #9fd9dc; }
+.pf-step:not(:last-child)::after { content: ""; position: absolute; top: 25px; right: calc(-50% + 30px); border: 5px solid transparent; border-left: 7px solid #00adb5; }
+.pf-text { display: flex; flex-direction: column; margin-top: 10px; }
+.pf-title { font-weight: 700; font-size: 0.92rem; color: #222; }
+.pf-sub { font-size: 0.8rem; color: #555; line-height: 1.35; margin-top: 3px; }
+@media (max-width: 1023px) {
+  .process-flow { grid-template-columns: 1fr; gap: 14px; max-width: 520px; }
+  .pf-step { flex-direction: row; text-align: left; align-items: flex-start; padding: 0; gap: 14px; }
+  .pf-text { padding-top: 4px; }
+  .pf-text { margin-top: 0; }
+  .pf-icon { flex: 0 0 auto; width: 50px; height: 50px; }
+  .pf-icon svg { width: 26px; height: 26px; }
+  .pf-step:not(:last-child)::before { top: 54px; bottom: -12px; left: 24px; right: auto; border-top: 0; border-left: 2px dashed #9fd9dc; }
+  .pf-step:not(:last-child)::after { display: none; }
+  .pf-title { font-size: 0.98rem; }
+  .pf-sub { font-size: 0.88rem; }
+}
