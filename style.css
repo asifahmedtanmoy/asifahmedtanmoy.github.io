@@ -1596,3 +1596,19 @@ a.pub-link:hover, a.pub-link:focus-visible { color: #00adb5; }
 @media (max-width: 980px) and (min-width: 601px) {
   .tech-card--ch .tech-photo { max-width: 340px; }
 }
+
+/* Skills: bigger software tiles that fill the row on laptops */
+@media (min-width: 1024px) {
+  .tech-card--sw .sw-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 16px 10px; }
+  .tech-card--sw .sw-item { width: auto; }
+  .tech-card--sw .sw-tile { width: 72px; height: 72px; border-radius: 14px; }
+  .tech-card--sw .sw-tile img { width: 46px; height: 46px; }
+  .tech-card--sw .sw-name { margin-top: 9px; font-size: 0.92rem; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .tech-card--sw .sw-grid { gap: 16px 12px; }
+  .tech-card--sw .sw-item { width: 84px; }
+  .tech-card--sw .sw-tile { width: 60px; height: 60px; border-radius: 12px; }
+  .tech-card--sw .sw-tile img { width: 38px; height: 38px; }
+  .tech-card--sw .sw-name { font-size: 0.86rem; }
+}
