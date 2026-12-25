@@ -1622,3 +1622,4 @@ a.pub-link:hover, a.pub-link:focus-visible { color: #00adb5; }
 /* Resume: language name tags */
 .section ul.lang-tags { margin: 6px 0 0; padding-left: 0; }
 .lang-tags li { background: #e6f7f8; color: #00636a; font-weight: 500; }
+.see-more-link--after-grid { margin-top: 26px; }
