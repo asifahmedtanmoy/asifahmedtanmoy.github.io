@@ -1588,3 +1588,8 @@ a.pub-link:hover, a.pub-link:focus-visible { color: #00adb5; }
   .pf-title { font-size: 0.98rem; }
   .pf-sub { font-size: 0.88rem; }
 }
+
+/* Skills: instrument photo inside a technique card */
+.tech-photo { margin: 14px 0 0; }
+.tech-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+.tech-photo figcaption { margin-top: 6px; font-size: 0.8rem; color: #555; text-align: center; }
